@@ -69,3 +69,21 @@ git push
 
 - `frontend/` React interface
 - `backend/` FastAPI server, services and database
+- `datasets/` data cleaning script (data files are not committed)
+- `notebooks/` exploration and model training
+- `documentation/` architecture, API and testing notes
+
+## Prepare the data
+
+1. Download the zip from https://www.kaggle.com/datasets/edwardombui/hatespeech-kenya and save it as `datasets/raw/kaggle.zip`.
+2. Accept the access terms at https://huggingface.co/datasets/afrihate/afrihate and create a Read token.
+3. From the project folder:
+
+```bash
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+hf auth login
+python datasets/clean_data.py
+```
+
+The output is `train.csv`, `val.csv` and `test.csv` in `datasets/processed/`.
